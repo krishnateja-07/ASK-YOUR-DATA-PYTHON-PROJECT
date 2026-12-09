@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ask Your Data — Python CSV Intelligence Studio</title>
+  <meta name="description" content="Upload any CSV file and chat with your data in plain English. Powered by Python with instant interactive charts, live data explorer, and executive summaries." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Subtle GPU-composited ambient backdrop -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-grid"></div>
+  </div>
+
+  <div id="app">
+    <!-- Top Navigation Bar -->
+    <header id="app-header">
+      <div class="header-left">
+        <button id="btn-sidebar-toggle" class="icon-btn mobile-only hidden" type="button" aria-label="Open dataset panel" aria-expanded="false" aria-controls="profile-panel">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+
+        <button class="brand" id="brand-home" type="button" aria-label="Ask Your Data Home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          </span>
+          <span class="brand-name">Ask<span class="brand-accent">Your</span>Data</span>
+          <span class="badge-python">Python</span>
+        </button>
+
+        <div id="active-file-pill" class="file-pill hidden" title="Active CSV dataset">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="header-filename">dataset.csv</span>
+          <span id="header-dims" class="file-dims"></span>
+        </div>
+      </div>
+
+      <!-- Segmented View Tabs -->
+      <nav id="workspace-tabs" class="view-tabs hidden" role="tablist" aria-label="Workspace views">
+        <button id="tab-btn-chat" class="tab-btn active" data-tab="chat" type="button" role="tab" aria-selected="true" aria-controls="tab-chat">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span>Chat</span>
+        </button>
+        <button id="tab-btn-explore" class="tab-btn" data-tab="explore" type="button" role="tab" aria-selected="false" aria-controls="tab-explore">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+          <span>Explorer</span>
+        </button>
+        <button id="tab-btn-schema" class="tab-btn" data-tab="schema" type="button" role="tab" aria-selected="false" aria-controls="tab-schema">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          <span>Profile</span>
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <button id="btn-summary" class="btn-ghost hidden" type="button" title="Generate Executive Summary">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          <span class="btn-label">Summary</span>
+        </button>
+        <button id="btn-export" class="btn-ghost hidden" type="button" title="Export Conversation or CSV">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span class="btn-label">Export</span>
+        </button>
+        <button id="btn-settings" class="btn-ghost" type="button" title="Query Engine Settings">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+          <span class="btn-label">Engine</span>
+        </button>
+        <button id="btn-theme" class="icon-btn" type="button" title="Toggle Dark / Light Theme" aria-label="Toggle theme">
+          <span id="theme-icon" aria-hidden="true"></span>
+        </button>
+        <button id="btn-new-session" class="btn-ghost hidden" type="button" title="Load a new CSV dataset">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+          <span class="btn-label">New</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Landing / Upload View -->
+    <main id="upload-section" class="landing-view" aria-label="Upload CSV">
+      <div id="main-content" class="landing-container">
+        <div class="hero-copy">
+          <div class="hero-pill">
+            <span class="pill-pulse" aria-hidden="true"></span>
+            <span>Pure Python Analytics · Zero API Key Required</span>
+          </div>
+          <h1>Ask your data anything,<br/><span class="gradient-text">in plain English.</span></h1>
+          <p class="hero-subtitle">
+            Drop any CSV dataset to profile columns, detect IQR outliers, explore rows, and generate interactive charts — computed safely in Python.
+          </p>
+          <div class="trust-row" aria-label="Key specifications">
+            <span class="trust-chip">Up to 50,000 rows</span>
+            <span class="trust-chip">UTF-8 &amp; Latin-1 auto-detect</span>
+            <span class="trust-chip">Zero dynamic code execution</span>
+          </div>
+        </div>
+
+        <div class="upload-card surface-card">
+          <div class="upload-mode-bar">
+            <div class="mode-switch" role="tablist" aria-label="Input method">
+              <button id="mode-file-btn" class="mode-switch-btn active" type="button" role="tab" aria-selected="true">Upload CSV File</button>
+              <button id="mode-paste-btn" class="mode-switch-btn" type="button" role="tab" aria-selected="false">Paste CSV Data</button>
+            </div>
+            <span class="upload-limit-tag">.csv · max 4 MB</span>
+          </div>
+
+          <!-- File Drop Panel -->
+          <div id="panel-file-upload">
+            <div id="drop-zone" role="button" tabindex="0" aria-label="Drop CSV file here or press Enter to browse">
+              <input type="file" id="file-input" accept=".csv" aria-label="Choose CSV file" />
+              <div class="drop-content">
+                <div class="drop-icon-ring" aria-hidden="true">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                </div>
+                <p class="drop-title">Drag &amp; drop your CSV file here</p>
+                <p class="drop-meta">or <span class="browse-link">browse from device</span> · comma, semicolon, tab, or pipe delimited</p>
+              </div>
+              <div id="upload-loading" class="upload-loading hidden" aria-live="polite">
+                <div class="spinner" aria-hidden="true"></div>
+                <span>Validating &amp; profiling CSV in Python…</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Paste CSV Panel -->
+          <form id="paste-form" class="paste-panel hidden">
+            <div class="paste-top-row">
+              <label class="paste-name-label" for="paste-filename">
+                <span>Filename</span>
+                <input id="paste-filename" type="text" value="pasted_data.csv" placeholder="dataset.csv" maxlength="80" />
+              </label>
+              <button id="btn-paste-example" class="btn-ghost btn-sm" type="button">Insert Example</button>
+            </div>
+            <textarea
+              id="paste-csv-input"
+              rows="6"
+              placeholder="Paste raw CSV text here (header row + at least 1 data row)..."
+              aria-label="Paste raw CSV text"
+            ></textarea>
+            <div class="paste-actions">
+              <span id="paste-hint" class="paste-hint">Supports comma, tab, or semicolon delimiters</span>
+              <button id="btn-paste-submit" class="btn-accent" type="submit">Analyze Pasted CSV</button>
+            </div>
+          </form>
+
+          <div class="samples-block">
+            <div class="samples-header">
+              <span>Or launch an instant sample dataset</span>
+            </div>
+            <div id="sample-grid" class="sample-grid">
+              <button class="sample-card" type="button" data-file="sales_records.csv">
+                <span class="sample-icon tone-sky" aria-hidden="true">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+                </span>
+                <span class="sample-info">
+                  <strong>Sales Records</strong>
+                  <small>305 rows · Revenue, regions &amp; ratings</small>
+                </span>
+                <span class="sample-arrow" aria-hidden="true">→</span>
+              </button>
+              <button class="sample-card" type="button" data-file="student_marks.csv">
+                <span class="sample-icon tone-indigo" aria-hidden="true">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                </span>
+                <span class="sample-info">
+                  <strong>Student Marks</strong>
+                  <small>155 rows · 7 subjects &amp; grades</small>
+                </span>
+                <span class="sample-arrow" aria-hidden="true">→</span>
+              </button>
+              <button class="sample-card" type="button" data-file="hospital_inventory.csv">
+                <span class="sample-icon tone-emerald" aria-hidden="true">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                </span>
+                <span class="sample-info">
+                  <strong>Hospital Inventory</strong>
+                  <small>200 rows · Stock, suppliers &amp; expiry</small>
+                </span>
+                <span class="sample-arrow" aria-hidden="true">→</span>
+              </button>
+              <button class="sample-card" type="button" data-file="weather_log.csv">
+                <span class="sample-icon tone-amber" aria-hidden="true">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                </span>
+                <span class="sample-info">
+                  <strong>Weather Log</strong>
+                  <small>1,095 rows · Daily temps &amp; rainfall</small>
+                </span>
+                <span class="sample-arrow" aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="feature-strip">
+          <div class="feature-item">
+            <span class="feat-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </span>
+            <div>
+              <strong>Safe Python Engine</strong>
+              <p>Deterministic query planning &amp; optional LLM providers with zero code-injection risk.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <span class="feat-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            </span>
+            <div>
+              <strong>Interactive Charts</strong>
+              <p>Bar, line, doughnut, histogram &amp; scatter plots with hover tooltips and PNG export.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <span class="feat-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </span>
+            <div>
+              <strong>Explorer &amp; Health Check</strong>
+              <p>Sort, search, paginate rows, inspect missing values &amp; spot IQR outliers automatically.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Active Workspace View -->
+    <section id="workspace-section" class="workspace hidden" aria-label="Data Workspace">
+      <!-- Left Sidebar -->
+      <aside id="profile-panel" class="sidebar surface-card" aria-label="Dataset summary and suggestions">
+        <div class="sidebar-mobile-head mobile-only">
+          <span class="sidebar-mobile-title">Dataset Inspector</span>
+          <button id="btn-sidebar-close" class="icon-btn btn-sm" type="button" aria-label="Close dataset panel">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <div class="sidebar-scroll">
+          <div class="sidebar-block">
+            <div class="block-label">
+              <span>Dataset Overview</span>
+              <span id="sidebar-health-badge" class="health-pill">100%</span>
+            </div>
+            <div id="profile-stats" class="kpi-grid"></div>
+          </div>
+
+          <div class="sidebar-block">
+            <div class="block-label">Suggested Questions</div>
+            <div id="suggested-questions" class="suggested-list"></div>
+          </div>
+
+          <div class="sidebar-block">
+            <div class="block-label">
+              <span>Columns</span>
+              <span id="col-count-badge" class="mini-badge">0</span>
+            </div>
+            <div class="type-legend" aria-hidden="true">
+              <span><i class="type-dot type-integer"></i>Num</span>
+              <span><i class="type-dot type-text"></i>Text</span>
+              <span><i class="type-dot type-datetime"></i>Date</span>
+              <span><i class="type-dot type-boolean"></i>Bool</span>
+            </div>
+            <div id="sidebar-columns" class="column-chip-list"></div>
+          </div>
+
+          <div id="anomaly-block" class="sidebar-block hidden">
+            <div class="block-label">Data Health Alerts</div>
+            <div id="anomaly-warnings" class="anomaly-list"></div>
+          </div>
+        </div>
+      </aside>
+      <div id="sidebar-backdrop" class="sidebar-backdrop hidden"></div>
+
+      <!-- Main Tab Panels -->
+      <div class="workspace-main">
+        <!-- TAB 1: CHAT -->
+        <div id="tab-chat" class="tab-panel active" role="tabpanel" aria-labelledby="tab-btn-chat">
+          <div class="chat-subbar">
+            <div class="engine-status-pill" id="active-engine-pill">
+              <span class="engine-dot" aria-hidden="true"></span>
+              <span id="active-engine-label">Python Rule Engine</span>
+            </div>
+            <button id="btn-clear-chat" class="btn-ghost btn-sm" type="button" title="Clear conversation messages">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+              <span>Clear chat</span>
+            </button>
+          </div>
+
+          <div id="chat-messages" class="chat-feed" role="log" aria-live="polite" aria-label="Conversation"></div>
+
+          <div id="typing-indicator" class="typing-indicator hidden" aria-hidden="true">
+            <div class="typing-dots"><span></span><span></span><span></span></div>
+            <span>Computing safely in Python…</span>
+          </div>
+
+          <form id="chat-form" class="chat-composer surface-card">
+            <label class="attach-btn" for="file-input-mini" title="Upload a different CSV">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+              <input type="file" id="file-input-mini" accept=".csv" aria-label="Upload replacement CSV" />
+            </label>
+            <textarea
+              id="chat-input"
+              placeholder="Ask anything — e.g. 'Total revenue by region' or 'Plot a histogram of age'"
+              rows="1"
+              maxlength="600"
+              aria-label="Ask a question about your CSV"
+            ></textarea>
+            <span id="char-counter" class="char-counter hidden" aria-live="polite">0/600</span>
+            <button id="btn-send" class="send-btn" type="submit" disabled aria-label="Send question">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </button>
+          </form>
+        </div>
+
+        <!-- TAB 2: DATA EXPLORER -->
+        <div id="tab-explore" class="tab-panel hidden" role="tabpanel" aria-labelledby="tab-btn-explore">
+          <div class="explorer-toolbar surface-card">
+            <div class="explorer-search-wrap">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="search" id="explorer-search" placeholder="Search across all columns…" aria-label="Search rows" />
+            </div>
+            <div class="explorer-controls">
+              <select id="explorer-filter-col" aria-label="Filter by column">
+                <option value="">All columns</option>
+              </select>
+              <input type="text" id="explorer-filter-val" placeholder="Contains value…" aria-label="Filter value" />
+              <select id="explorer-page-size" aria-label="Rows per page">
+                <option value="25">25 / page</option>
+                <option value="50" selected>50 / page</option>
+                <option value="100">100 / page</option>
+              </select>
+              <button id="btn-explorer-reset" class="btn-ghost btn-sm hidden" type="button">Reset</button>
+            </div>
+          </div>
+
+          <div class="explorer-table-card surface-card">
+            <div id="explorer-loading" class="explorer-loading hidden" aria-live="polite">
+              <div class="spinner" aria-hidden="true"></div>
+              <span>Loading rows…</span>
+            </div>
+            <div id="explorer-table-wrap" class="explorer-table-wrap"></div>
+            <div class="explorer-pagination">
+              <span id="explorer-info" class="explorer-info">0 rows</span>
+              <div class="page-buttons">
+                <button id="btn-first-page" class="btn-ghost btn-sm" type="button" aria-label="First page">«</button>
+                <button id="btn-prev-page" class="btn-ghost btn-sm" type="button">← Prev</button>
+                <span id="explorer-page-label" class="page-label">Page 1</span>
+                <button id="btn-next-page" class="btn-ghost btn-sm" type="button">Next →</button>
+                <button id="btn-last-page" class="btn-ghost btn-sm" type="button" aria-label="Last page">»</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: SCHEMA & PROFILE -->
+        <div id="tab-schema" class="tab-panel hidden" role="tabpanel" aria-labelledby="tab-btn-schema">
+          <div class="schema-header surface-card">
+            <div class="schema-header-copy">
+              <h2>Column Health &amp; Statistics</h2>
+              <p>Inspect distributions, missing rates, quartiles, and jump directly into charts or filtered rows.</p>
+            </div>
+            <div class="schema-filters">
+              <div class="schema-search-wrap">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="search" id="schema-search" placeholder="Filter columns…" aria-label="Filter columns by name" />
+              </div>
+              <div class="schema-type-pills" role="group" aria-label="Filter by column type">
+                <button class="type-filter-btn active" type="button" data-type="all">All</button>
+                <button class="type-filter-btn" type="button" data-type="numeric">Numeric</button>
+                <button class="type-filter-btn" type="button" data-type="categorical">Text / Bool</button>
+                <button class="type-filter-btn" type="button" data-type="datetime">Date</button>
+              </div>
+            </div>
+          </div>
+          <div id="schema-cards" class="schema-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden" role="status" aria-live="polite">
+      <span id="toast-icon" aria-hidden="true"></span>
+      <span id="toast-text"></span>
+      <button id="toast-close" class="toast-close" type="button" aria-label="Dismiss notification">×</button>
+    </div>
+
+    <!-- Export Modal -->
+    <div id="export-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="export-modal-title">
+      <div class="modal-card surface-card">
+        <div class="modal-header">
+          <h2 id="export-modal-title">Export Workspace</h2>
+          <button class="modal-close" id="btn-close-export" type="button" aria-label="Close export modal">×</button>
+        </div>
+        <p class="modal-desc">Download your analysis report, conversation transcript, or deduplicated CSV dataset.</p>
+        <div class="export-grid">
+          <button class="export-opt" type="button" data-format="markdown">
+            <span class="exp-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            </span>
+            <strong>Markdown Report</strong>
+            <small>Summary + Q&amp;A (.md)</small>
+          </button>
+          <button class="export-opt" type="button" data-format="txt">
+            <span class="exp-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="17" y1="10" x2="3" y2="10"/><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="14" x2="3" y2="14"/><line x1="17" y1="18" x2="3" y2="18"/></svg>
+            </span>
+            <strong>Plain Text</strong>
+            <small>Readable transcript (.txt)</small>
+          </button>
+          <button class="export-opt" type="button" data-format="csv">
+            <span class="exp-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+            </span>
+            <strong>Raw CSV</strong>
+            <small>Original dataset (.csv)</small>
+          </button>
+          <button class="export-opt" type="button" data-format="cleaned_csv">
+            <span class="exp-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 5.8h6.1l-4.9 3.6 1.9 5.8-5-3.6-5 3.6 1.9-5.8-4.9-3.6h6.1z"/></svg>
+            </span>
+            <strong>Cleaned CSV</strong>
+            <small>Duplicates removed (.csv)</small>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Engine / AI Settings Modal -->
+    <div id="settings-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+      <div class="modal-card surface-card">
+        <div class="modal-header">
+          <h2 id="settings-modal-title">Query Engine Settings</h2>
+          <button class="modal-close" id="btn-close-settings" type="button" aria-label="Close settings modal">×</button>
+        </div>
+        <p class="modal-desc">
+          The built-in <strong>Python Rule Engine</strong> works offline with zero API keys. Optionally connect an AI query planner for multi-step questions.
+        </p>
+        <div id="server-llm-notice" class="server-notice hidden"></div>
+        <form id="settings-form" class="settings-form">
+          <label class="field-group">
+            <span>Query Planner Mode</span>
+            <select id="setting-provider">
+              <option value="auto">Built-in Python Engine (Default / Server Env)</option>
+              <option value="gemini">Google Gemini (gemini-2.5-flash)</option>
+              <option value="anthropic">Anthropic Claude (claude-3-5-sonnet)</option>
+              <option value="openai">OpenAI (gpt-4o-mini)</option>
+            </select>
+          </label>
+          <label class="field-group">
+            <span>Optional API Key <small>(kept in browser sessionStorage only)</small></span>
+            <div class="input-with-toggle">
+              <input type="password" id="setting-apikey" placeholder="Paste key or leave blank for Python engine" autocomplete="off" />
+              <button type="button" id="btn-toggle-key" class="btn-ghost btn-sm" aria-label="Show or hide API key">Show</button>
+            </div>
+          </label>
+          <div class="settings-actions">
+            <button type="button" id="btn-clear-settings" class="btn-ghost">Reset to Default</button>
+            <button type="submit" class="btn-accent">Save Settings</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

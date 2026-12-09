@@ -1,0 +1,201 @@
+item_id,item_name,category,supplier,unit,quantity_in_stock,unit_cost_inr,reorder_level,expiry_date,location,is_critical,last_restocked,special_notes,below_reorder
+ITEM-1477,CPIC-555,Orthopaedic,Apex Supplies,Boxes,1454.0,1249.82,78,2025-10-03,Ward-E3,True,2024-11-02,,False
+ITEM-3877,EYBC-933,Lab Supplies,Global MedTech,Packs,290.0,63.05,48,2025-05-18,Ward-C2,True,2024-01-03,,False
+ITEM-4178,PVIQ-162,Medicines,Apex Supplies,Boxes,641.0,42.58,186,2025-11-06,Ward-A4,True,2024-01-25,Handle with care,False
+ITEM-6415,CVXX-751,Surgical,HealthPlus,Boxes,,301.0,141,2025-04-01,Ward-B3,True,2024-07-12,,False
+ITEM-6536,VTRL-398,Orthopaedic,BioTech Pvt.,Strips,1785.0,64.82,164,2025-12-28,Ward-A3,True,2024-04-13,,False
+ITEM-8849,KPFR-424,Neurology,Apex Supplies,Sheets,575.0,383.52,181,2025-01-04,Ward-E2,True,2024-05-07,,False
+ITEM-8774,HURX-545,Surgical,Sundaram Medical,Packs,1896.0,201.22,36,2025-03-15,Ward-A5,True,2024-07-10,,False
+ITEM-1582,SXZP-726,Cardiology,Global MedTech,Sheets,1848.0,15.28,190,2026-02-01,Ward-E4,True,2024-05-02,Keep refrigerated,False
+ITEM-3224,ZKDH-478,Lab Supplies,Sundaram Medical,Strips,1255.0,1512.1,22,,Ward-A4,True,2024-04-12,Near expiry,False
+ITEM-8888,XZAO-467,Neurology,Global MedTech,Units,1897.0,2194.73,122,2025-12-19,Ward-E1,True,2024-02-16,Handle with care,False
+ITEM-3545,CHAL-704,Lab Supplies,Global MedTech,Packs,641.0,59.19,127,2026-04-17,Ward-A1,False,2024-01-09,Handle with care,False
+ITEM-8546,KIJJ-658,Neurology,HealthPlus,Units,337.0,82.97,38,2025-07-30,Ward-A4,False,2024-08-03,Near expiry,False
+ITEM-9797,FEDO-963,PPE,Sundaram Medical,Strips,1006.0,227.88,37,2026-08-15,Ward-C1,True,2024-01-15,,False
+ITEM-6490,YVEZ-786,Cardiology,Apex Supplies,Strips,309.0,245.1,166,2026-01-26,Ward-B1,True,2024-01-08,,False
+ITEM-8577,DAQD-598,Lab Supplies,Apex Supplies,Sheets,1890.0,398.54,166,2026-03-18,Ward-D1,True,2024-06-21,Near expiry,False
+ITEM-7782,RZDD-925,Cardiology,MedCorp Ltd.,Strips,1634.0,3026.94,36,2026-01-02,Ward-C5,True,2024-04-08,,False
+ITEM-1917,KLUP-535,PPE,Sundaram Medical,Packs,386.0,113.82,153,2025-03-29,Ward-D1,False,2024-12-14,Near expiry,False
+ITEM-9537,QLLV-493,Surgical,PharmaCo India,Sheets,470.0,44.82,20,2026-03-13,Ward-A1,True,2024-12-08,,False
+ITEM-5904,JEPP-967,Neurology,BioTech Pvt.,Strips,963.0,18.75,139,2025-03-14,Ward-E1,True,2024-02-02,,False
+ITEM-6169,TSHY-690,Orthopaedic,HealthPlus,Units,1445.0,49.58,36,2026-04-11,Ward-C4,True,2024-04-22,Keep refrigerated,False
+ITEM-9779,JZOS-215,Diagnostic,PharmaCo India,Boxes,237.0,141.22,52,2025-03-02,Ward-D1,True,2024-02-19,,False
+ITEM-1306,PZCS-639,Medicines,PharmaCo India,Sheets,1898.0,2190.39,171,2026-02-11,Ward-E4,True,2024-12-06,Handle with care,False
+ITEM-4412,ZZUM-180,Neurology,PharmaCo India,Packs,904.0,68.28,40,2026-12-06,Ward-B5,True,2024-03-26,,False
+ITEM-6434,NPGQ-779,Surgical,Apex Supplies,Vials,1452.0,207.61,62,2026-05-28,Ward-E1,True,2024-03-26,Controlled substance,False
+ITEM-6793,YCQU-419,Cardiology,Apex Supplies,Units,937.0,144.8,102,2025-03-03,Ward-D4,True,2024-01-23,Handle with care,False
+ITEM-2084,PXNA-564,Neurology,Global MedTech,Packs,1732.0,882.35,50,2025-12-25,Ward-D4,False,2024-07-31,Controlled substance,False
+ITEM-3446,NMTK-917,Surgical,BioTech Pvt.,Strips,303.0,6570.85,196,2025-11-15,Ward-E5,True,2024-09-19,,False
+ITEM-5595,HESP-411,Surgical,Global MedTech,Vials,191.0,66.93,84,2024-12-13,Ward-A3,True,2024-02-25,,False
+ITEM-1510,SOBM-273,Diagnostic,HealthPlus,Sheets,581.0,71.22,191,2025-03-02,Ward-A4,False,2024-06-16,,False
+ITEM-6556,ORHT-127,Cardiology,HealthPlus,Vials,344.0,710.69,123,2025-11-20,Ward-E3,True,2024-06-14,,False
+ITEM-7147,HCNW-384,Cardiology,BioTech Pvt.,Sheets,1684.0,412.75,139,2026-03-14,Ward-E2,True,2024-10-14,,False
+ITEM-9753,GQHG-859,Surgical,Global MedTech,Packs,1824.0,2368.62,137,,Ward-A1,True,2024-11-16,,False
+ITEM-3719,CEPD-557,Diagnostic,Global MedTech,Strips,434.0,356.34,197,2026-06-28,Ward-A5,True,2024-04-07,,False
+ITEM-7382,JEUG-285,Surgical,MedCorp Ltd.,Sheets,1989.0,86.58,35,2025-09-10,Ward-A5,True,2024-11-15,,False
+ITEM-4070,UWIC-248,Orthopaedic,Apex Supplies,Units,,359.96,49,2025-06-10,Ward-B5,True,2024-04-16,,False
+ITEM-2914,PVVT-522,PPE,PharmaCo India,Units,369.0,782.94,175,2026-11-29,Ward-B5,True,2024-10-04,,False
+ITEM-6050,UGLQ-315,Orthopaedic,Global MedTech,Sheets,157.0,508.12,103,2025-03-07,Ward-C3,False,2024-07-21,Near expiry,False
+ITEM-6152,PVBG-939,PPE,HealthPlus,Sheets,1020.0,317.64,95,2025-01-10,Ward-D4,False,2024-08-07,Keep refrigerated,False
+ITEM-1518,DEKH-864,Cardiology,BioTech Pvt.,Boxes,1817.0,735.1,45,2026-01-03,Ward-E4,True,2024-03-02,,False
+ITEM-5448,YXGR-499,Surgical,Global MedTech,Sheets,582.0,857.43,41,2025-09-15,Ward-B2,True,2024-04-28,,False
+ITEM-7780,MDWA-916,PPE,BioTech Pvt.,Strips,1393.0,1179.96,61,2025-10-13,Ward-B1,False,2024-04-19,Keep refrigerated,False
+ITEM-2422,LRZR-142,Cardiology,Apex Supplies,Sheets,765.0,392.71,122,2026-03-03,Ward-A2,False,2024-02-24,,False
+ITEM-9143,CNJV-725,Neurology,PharmaCo India,Boxes,1948.0,115.51,116,2026-07-15,Ward-C5,True,2024-07-01,Handle with care,False
+ITEM-4893,XWIG-200,Lab Supplies,BioTech Pvt.,Units,662.0,184.95,11,2025-03-23,Ward-D5,False,2024-06-14,Controlled substance,False
+ITEM-7088,GPLR-347,Lab Supplies,Apex Supplies,Strips,166.0,906.66,72,2026-02-16,Ward-C3,True,2024-03-29,,False
+ITEM-8404,TPFI-806,Cardiology,Sundaram Medical,Boxes,1449.0,43.58,131,2026-09-16,Ward-E5,False,2024-01-08,Near expiry,False
+ITEM-5958,ZIAA-169,Orthopaedic,PharmaCo India,Sheets,929.0,258.01,97,2026-11-17,Ward-B2,False,2024-07-24,,False
+ITEM-4541,ACCL-324,Neurology,HealthPlus,Packs,551.0,82.27,83,2026-08-03,Ward-D3,False,2024-11-30,,False
+ITEM-9603,SGAQ-158,Cardiology,PharmaCo India,Packs,11.0,154.95,139,2025-12-26,Ward-E3,True,2024-06-10,,True
+ITEM-5953,YRVY-753,Neurology,MedCorp Ltd.,Vials,89.0,1009.97,53,2025-12-11,Ward-C3,True,2024-01-07,,False
+ITEM-3867,DYCP-484,Lab Supplies,PharmaCo India,Units,1947.0,197.68,31,2024-12-18,Ward-A5,True,2024-07-18,,False
+ITEM-2838,RXOZ-213,Diagnostic,PharmaCo India,Units,1940.0,159.12,78,2026-01-29,Ward-E2,True,2024-04-18,,False
+ITEM-7131,SGMY-754,Neurology,MedCorp Ltd.,Boxes,1503.0,19.3,105,2026-08-25,Ward-A2,True,2024-08-22,Controlled substance,False
+ITEM-1612,LZUR-783,Surgical,PharmaCo India,Boxes,1632.0,454.58,193,2025-04-20,Ward-E5,True,2024-04-22,Controlled substance,False
+ITEM-4311,UIEB-895,Surgical,Global MedTech,Vials,432.0,390.81,116,2026-06-10,Ward-A4,True,2024-02-03,,False
+ITEM-2517,BKZG-932,Lab Supplies,Global MedTech,Sheets,1641.0,3808.09,102,2027-01-01,Ward-C2,True,2024-12-02,,False
+ITEM-8270,GLMY-724,Neurology,BioTech Pvt.,Sheets,661.0,93.53,171,2026-05-30,Ward-B2,False,2024-05-22,,False
+ITEM-9290,KQCO-541,Neurology,HealthPlus,Boxes,1523.0,206.18,180,2026-08-23,Ward-A3,True,2024-11-28,,False
+ITEM-1408,FQXS-205,PPE,HealthPlus,Vials,1949.0,215.74,72,2025-05-18,Ward-B4,False,2024-11-15,Handle with care,False
+ITEM-8907,ABSU-119,Diagnostic,Sundaram Medical,Sheets,189.0,1581.58,48,2026-05-10,Ward-D5,True,2024-07-07,Near expiry,False
+ITEM-9192,XDQY-780,Medicines,HealthPlus,Strips,364.0,128.65,145,2024-12-26,Ward-C5,False,2024-01-23,,False
+ITEM-3524,KDIK-103,Surgical,HealthPlus,Packs,1578.0,225.55,117,2026-04-20,Ward-E3,True,2024-02-04,Handle with care,False
+ITEM-4116,NYML-964,Medicines,Apex Supplies,Strips,182.0,369.39,68,2026-03-04,Ward-E3,True,2024-04-21,Near expiry,False
+ITEM-6572,SVBF-493,Surgical,MedCorp Ltd.,Strips,,196.35,45,2024-11-21,Ward-D3,True,2024-07-29,Controlled substance,False
+ITEM-8921,YVMO-467,Neurology,PharmaCo India,Sheets,795.0,75.97,119,2026-04-30,Ward-B1,False,2024-06-03,Handle with care,False
+ITEM-9579,IHBZ-762,Medicines,PharmaCo India,Boxes,583.0,198.57,115,2024-11-21,Ward-D1,True,2024-11-02,,False
+ITEM-6084,CNYC-570,Diagnostic,BioTech Pvt.,Packs,1954.0,742.82,114,2025-05-31,Ward-D2,False,2024-09-12,Keep refrigerated,False
+ITEM-6363,THFO-493,Cardiology,PharmaCo India,Boxes,246.0,31.82,127,2026-10-25,Ward-A2,True,2024-02-22,Keep refrigerated,False
+ITEM-3347,RHKC-805,Orthopaedic,MedCorp Ltd.,Sheets,1640.0,181.17,142,2026-06-18,Ward-B4,True,2024-12-30,,False
+ITEM-2609,JCQT-243,Diagnostic,BioTech Pvt.,Vials,1651.0,51.93,184,2026-05-02,Ward-E2,False,2024-10-01,,False
+ITEM-9456,AAZG-498,Lab Supplies,Global MedTech,Packs,1850.0,891.2,102,2025-12-18,Ward-B4,True,2024-10-18,Keep refrigerated,False
+ITEM-3174,BOIN-954,Surgical,Global MedTech,Packs,268.0,15.11,17,2026-03-20,Ward-C4,True,2024-03-28,Controlled substance,False
+ITEM-4361,VZAI-445,Surgical,BioTech Pvt.,Boxes,196.0,64.18,123,2024-11-25,Ward-B4,False,2024-05-08,,False
+ITEM-1598,UBDU-783,Neurology,Apex Supplies,Units,1049.0,261.34,47,2025-05-05,Ward-B1,False,2024-02-18,Handle with care,False
+ITEM-8526,NYWN-858,Neurology,Sundaram Medical,Strips,912.0,1553.53,12,2026-04-26,Ward-C1,True,2024-11-03,,False
+ITEM-7350,PYAD-769,PPE,PharmaCo India,Packs,975.0,134.47,193,2025-07-23,Ward-A3,True,2024-06-15,Near expiry,False
+ITEM-9558,AXQG-764,Lab Supplies,Apex Supplies,Boxes,1229.0,64.53,142,2025-02-11,Ward-A5,False,2024-11-19,Near expiry,False
+ITEM-2897,DEBH-912,Neurology,Global MedTech,Strips,1549.0,2494.23,27,2025-08-21,Ward-A2,True,2024-12-22,,False
+ITEM-1067,CPVB-937,Neurology,MedCorp Ltd.,Strips,754.0,16.91,31,2025-07-21,Ward-C4,True,2024-07-17,Near expiry,False
+ITEM-6095,CMUF-923,Lab Supplies,Apex Supplies,Vials,889.0,5.48,96,2025-04-08,Ward-B5,True,2024-12-13,,False
+ITEM-1721,FIVT-511,Orthopaedic,HealthPlus,Boxes,190.0,287.15,90,2025-12-24,Ward-C1,True,2024-12-21,Keep refrigerated,False
+ITEM-2426,IZOD-956,Medicines,Global MedTech,Units,,69.89,112,2025-01-01,Ward-A2,False,2024-03-09,Keep refrigerated,False
+ITEM-6460,ZFBE-164,Medicines,MedCorp Ltd.,Units,949.0,32.08,52,2025-10-01,Ward-B3,False,2024-06-19,,False
+ITEM-8649,DDKS-666,Cardiology,MedCorp Ltd.,Vials,1326.0,429.46,121,2026-11-02,Ward-B2,True,2024-03-30,Handle with care,False
+ITEM-1755,EGPD-910,Surgical,Global MedTech,Sheets,317.0,213.94,25,,Ward-C2,True,2024-11-21,Near expiry,False
+ITEM-2689,WPUA-598,Cardiology,MedCorp Ltd.,Vials,1079.0,63.68,110,2025-09-25,Ward-C5,True,2024-12-18,Controlled substance,False
+ITEM-9529,CAYS-707,Neurology,BioTech Pvt.,Sheets,1074.0,21.75,19,2025-09-29,Ward-B2,False,2024-06-11,,False
+ITEM-6119,XKUU-808,Orthopaedic,Sundaram Medical,Boxes,958.0,549.32,179,2025-03-05,Ward-B1,True,2024-12-07,Near expiry,False
+ITEM-1368,DDHL-344,Cardiology,BioTech Pvt.,Units,1857.0,393.59,174,,Ward-B3,False,2024-09-03,,False
+ITEM-6114,YPAE-611,Neurology,Global MedTech,Strips,615.0,127.9,48,2026-07-06,Ward-A1,False,2024-02-04,Handle with care,False
+ITEM-4438,PCVH-528,Neurology,MedCorp Ltd.,Boxes,261.0,2368.37,157,2026-03-21,Ward-B4,True,2024-06-20,,False
+ITEM-6257,AGDN-197,Medicines,HealthPlus,Packs,615.0,29.81,24,2026-04-02,Ward-A3,True,2024-01-10,,False
+ITEM-4285,QWZN-575,Medicines,BioTech Pvt.,Sheets,1071.0,15.06,171,2025-02-27,Ward-B3,False,2024-11-07,Keep refrigerated,False
+ITEM-4154,URHF-915,Diagnostic,Apex Supplies,Boxes,1164.0,52.57,192,2025-09-23,Ward-D2,True,2024-10-26,Keep refrigerated,False
+ITEM-5695,DVXM-263,Lab Supplies,Apex Supplies,Units,,138.6,179,2025-12-23,Ward-C3,True,2024-08-17,,False
+ITEM-5532,RBQH-545,Diagnostic,MedCorp Ltd.,Strips,92.0,213.79,143,,Ward-B5,True,2024-07-14,,True
+ITEM-9720,GQXL-206,Neurology,HealthPlus,Vials,1045.0,103.35,85,,Ward-E4,True,2024-09-18,Near expiry,False
+ITEM-6228,TYEU-596,Cardiology,Global MedTech,Strips,193.0,251.66,117,2024-11-21,Ward-A1,False,2024-11-23,,False
+ITEM-8227,NBGL-693,Diagnostic,Apex Supplies,Vials,1475.0,22.71,112,2026-06-25,Ward-B2,False,2024-04-29,Handle with care,False
+ITEM-2927,IFRI-897,Lab Supplies,Global MedTech,Packs,518.0,1294.2,184,2025-07-12,Ward-B2,True,2024-09-14,Handle with care,False
+ITEM-5467,CFGK-304,Cardiology,PharmaCo India,Boxes,1199.0,131.21,189,2026-08-31,Ward-E4,False,2024-10-27,,False
+ITEM-3446,JFMM-546,Neurology,PharmaCo India,Units,1031.0,793.1,151,2025-09-09,Ward-C3,True,2024-12-26,Handle with care,False
+ITEM-3580,DYLK-239,Surgical,MedCorp Ltd.,Packs,,248.16,87,2026-02-01,Ward-E4,False,2024-01-07,Handle with care,False
+ITEM-5483,LFJH-443,Neurology,Sundaram Medical,Boxes,947.0,294.46,194,2026-08-15,Ward-B1,False,2024-04-29,Controlled substance,False
+ITEM-2875,DRBD-972,Neurology,Apex Supplies,Vials,373.0,348.85,200,2025-03-27,Ward-E5,False,2024-01-11,,False
+ITEM-1249,MKTF-402,Neurology,Sundaram Medical,Units,92.0,290.49,90,2025-04-23,Ward-B5,True,2024-11-11,Handle with care,False
+ITEM-9422,PUQP-274,Diagnostic,MedCorp Ltd.,Units,1795.0,389.2,98,2026-05-06,Ward-C2,True,2024-03-04,Keep refrigerated,False
+ITEM-2677,POFK-634,Medicines,Sundaram Medical,Sheets,642.0,1089.78,12,2026-05-24,Ward-C2,True,2024-06-07,,False
+ITEM-4384,MZPV-385,Cardiology,Apex Supplies,Vials,931.0,199.29,81,2024-11-03,Ward-A3,False,2024-05-01,Controlled substance,False
+ITEM-9888,ALWG-544,Lab Supplies,Global MedTech,Strips,921.0,429.88,145,2026-07-30,Ward-B5,True,2024-08-07,Handle with care,False
+ITEM-6739,PXPD-687,Neurology,Sundaram Medical,Strips,542.0,129.72,166,2025-04-22,Ward-E4,True,2024-05-04,Controlled substance,False
+ITEM-6218,XKBZ-851,Cardiology,Global MedTech,Sheets,1880.0,1287.14,47,,Ward-B1,True,2024-11-13,,False
+ITEM-5440,TANM-917,Orthopaedic,Sundaram Medical,Strips,383.0,53.81,189,2026-03-10,Ward-D5,True,2024-02-10,Handle with care,False
+ITEM-3319,SCMC-871,Lab Supplies,BioTech Pvt.,Units,160.0,2211.47,113,2025-07-16,Ward-A2,False,2024-01-31,Controlled substance,False
+ITEM-5641,ATYD-402,Orthopaedic,HealthPlus,Boxes,1237.0,139.74,124,2025-11-26,Ward-E4,True,2024-03-11,Near expiry,False
+ITEM-5011,GZAR-265,Medicines,MedCorp Ltd.,Sheets,1379.0,17.35,174,2026-08-11,Ward-E3,True,2024-07-10,,False
+ITEM-3806,SWTA-565,Medicines,PharmaCo India,Boxes,1094.0,179.86,62,2026-04-08,Ward-D5,True,2024-09-12,,False
+ITEM-2167,MDSE-992,Medicines,Sundaram Medical,Boxes,,53.43,149,2025-04-16,Ward-D2,True,2024-05-31,Keep refrigerated,False
+ITEM-6101,JMQW-172,Diagnostic,MedCorp Ltd.,Packs,27.0,523.72,169,2026-06-01,Ward-C3,True,2024-04-13,Handle with care,True
+ITEM-6549,KRNH-870,Orthopaedic,Global MedTech,Packs,977.0,55.76,168,,Ward-E4,True,2024-03-18,Keep refrigerated,False
+ITEM-9856,HYOU-906,Orthopaedic,Global MedTech,Sheets,829.0,76.0,176,2026-10-18,Ward-D4,False,2024-07-11,Near expiry,False
+ITEM-8268,RQIY-627,Medicines,BioTech Pvt.,Strips,1977.0,8.72,123,2025-03-25,Ward-C5,True,2024-04-14,Keep refrigerated,False
+ITEM-1831,YRXC-474,Orthopaedic,BioTech Pvt.,Strips,1486.0,75.3,188,2025-08-15,Ward-D5,True,2024-11-24,,False
+ITEM-3131,MBJQ-821,Cardiology,Global MedTech,Boxes,1266.0,3.91,98,2025-06-05,Ward-A2,True,2024-01-20,Keep refrigerated,False
+ITEM-1475,BSFZ-344,Surgical,Sundaram Medical,Strips,1263.0,13.79,176,2025-09-23,Ward-B2,True,2024-05-01,Near expiry,False
+ITEM-8712,OQTT-992,Cardiology,Apex Supplies,Boxes,1379.0,464.34,113,2025-10-18,Ward-D2,False,2024-11-02,Keep refrigerated,False
+ITEM-1826,YFTF-461,Orthopaedic,HealthPlus,Vials,1382.0,482.36,60,2026-12-12,Ward-D2,False,2024-08-15,,False
+ITEM-2735,XNKB-481,Orthopaedic,Global MedTech,Boxes,619.0,280.95,87,2025-08-08,Ward-C4,False,2024-06-17,,False
+ITEM-7284,IMND-826,Cardiology,Apex Supplies,Packs,276.0,34.8,31,2025-09-27,Ward-D5,False,2024-03-09,Controlled substance,False
+ITEM-1881,NVXL-476,Orthopaedic,Apex Supplies,Sheets,,138.16,19,2026-02-15,Ward-B3,True,2024-05-22,,False
+ITEM-2410,UYVY-167,Medicines,PharmaCo India,Sheets,32.0,147.61,147,2025-10-04,Ward-C5,True,2024-06-11,,True
+ITEM-7987,EWCK-283,PPE,HealthPlus,Boxes,385.0,26.11,95,,Ward-A2,True,2024-11-25,Keep refrigerated,False
+ITEM-7421,HYCH-813,PPE,PharmaCo India,Strips,428.0,1415.3,109,2026-08-25,Ward-A3,False,2024-01-21,,False
+ITEM-3932,DDFY-123,PPE,PharmaCo India,Boxes,297.0,553.38,195,2026-07-18,Ward-D5,True,2024-09-23,,False
+ITEM-8304,HZOD-455,Lab Supplies,MedCorp Ltd.,Strips,892.0,106.54,194,2024-11-11,Ward-C2,True,2024-07-31,Near expiry,False
+ITEM-6826,KTAE-122,Surgical,PharmaCo India,Boxes,1757.0,154.52,199,2025-12-30,Ward-E1,True,2024-11-27,,False
+ITEM-6119,WGYQ-521,Surgical,PharmaCo India,Units,390.0,202.87,42,2026-10-16,Ward-D5,True,2024-05-27,,False
+ITEM-6444,PRUM-781,Lab Supplies,BioTech Pvt.,Packs,1576.0,6.94,143,2026-12-22,Ward-E3,True,2024-01-13,Keep refrigerated,False
+ITEM-4246,SVLH-235,Surgical,HealthPlus,Packs,970.0,102.44,148,2025-01-24,Ward-D4,True,2024-04-27,Controlled substance,False
+ITEM-9740,XHUF-480,Orthopaedic,HealthPlus,Boxes,238.0,53.36,82,2026-08-28,Ward-D4,True,2024-06-18,,False
+ITEM-2286,ZUBJ-566,Diagnostic,BioTech Pvt.,Vials,312.0,33.04,64,2026-05-07,Ward-D3,False,2024-06-24,,False
+ITEM-8629,YQEN-286,Medicines,Global MedTech,Strips,911.0,97.35,33,,Ward-D3,True,2024-05-04,Near expiry,False
+ITEM-3159,ZVSR-257,Orthopaedic,Sundaram Medical,Boxes,965.0,2200.7,140,2026-09-20,Ward-C4,True,2024-04-15,,False
+ITEM-2522,EDZO-551,Medicines,MedCorp Ltd.,Packs,,388.1,151,2025-03-08,Ward-A2,False,2024-10-03,,False
+ITEM-8672,GEOA-424,Neurology,HealthPlus,Vials,496.0,63.01,89,2025-11-22,Ward-D2,False,2024-01-28,,False
+ITEM-2593,ZDLZ-646,Cardiology,Sundaram Medical,Sheets,1166.0,350.33,143,2025-11-03,Ward-C1,True,2024-12-06,,False
+ITEM-8464,HXKM-248,Cardiology,BioTech Pvt.,Sheets,802.0,1210.8,97,2026-12-28,Ward-C1,True,2024-05-07,,False
+ITEM-6085,YYEZ-659,Lab Supplies,Apex Supplies,Strips,16.0,594.04,172,2024-11-10,Ward-C5,True,2024-12-17,,True
+ITEM-8625,ZISM-396,Medicines,MedCorp Ltd.,Units,1735.0,162.3,50,2025-11-16,Ward-E5,True,2024-12-22,,False
+ITEM-8709,ZTZR-918,Neurology,BioTech Pvt.,Units,851.0,56.24,15,2026-01-31,Ward-A3,True,2024-04-23,,False
+ITEM-4796,OXLR-849,Medicines,Sundaram Medical,Strips,1509.0,422.98,17,,Ward-B1,False,2024-11-07,Controlled substance,False
+ITEM-4666,MBRD-125,Orthopaedic,HealthPlus,Boxes,1497.0,267.8,148,2026-12-18,Ward-A1,False,2024-07-14,,False
+ITEM-3354,KVLC-156,Cardiology,HealthPlus,Packs,595.0,568.38,161,2026-10-29,Ward-C1,True,2024-09-23,,False
+ITEM-5227,PFNU-885,Cardiology,Apex Supplies,Sheets,,384.81,76,2025-02-02,Ward-E2,False,2024-06-13,,False
+ITEM-6954,HANL-787,Orthopaedic,PharmaCo India,Strips,1051.0,716.46,71,2026-08-04,Ward-C2,True,2024-04-03,,False
+ITEM-7423,YZKM-717,Surgical,BioTech Pvt.,Sheets,1252.0,66.5,87,2026-11-07,Ward-C3,True,2024-08-14,,False
+ITEM-4004,PYXJ-251,Neurology,Global MedTech,Boxes,1853.0,1070.72,195,2026-03-22,Ward-C3,True,2024-11-18,,False
+ITEM-6412,SLKA-453,Surgical,PharmaCo India,Sheets,999.0,199.62,118,2024-12-09,Ward-B5,True,2024-01-04,Keep refrigerated,False
+ITEM-6320,JZWC-845,PPE,BioTech Pvt.,Strips,124.0,3337.21,139,2026-10-23,Ward-B5,True,2024-02-03,,True
+ITEM-8426,XTKL-267,Orthopaedic,HealthPlus,Sheets,864.0,52.78,38,2025-06-04,Ward-C1,True,2024-09-08,,False
+ITEM-8987,UZLX-242,Neurology,Apex Supplies,Strips,1133.0,2006.1,197,,Ward-C3,True,2024-02-05,,False
+ITEM-1495,VPDH-988,Orthopaedic,BioTech Pvt.,Sheets,1828.0,199.71,25,2026-08-17,Ward-C4,False,2024-04-08,Handle with care,False
+ITEM-2070,NIYP-484,Diagnostic,Global MedTech,Vials,1820.0,55.86,105,2025-08-13,Ward-D5,True,2024-01-27,,False
+ITEM-8787,CKXK-669,Lab Supplies,BioTech Pvt.,Packs,1013.0,71.82,76,2026-03-22,Ward-A4,True,2024-11-20,Keep refrigerated,False
+ITEM-2849,MOXF-952,Orthopaedic,MedCorp Ltd.,Units,1323.0,91.79,170,2025-05-19,Ward-E2,True,2024-03-13,Near expiry,False
+ITEM-6758,JOBV-954,Cardiology,Apex Supplies,Units,1428.0,280.41,139,2026-06-04,Ward-D2,True,2024-04-14,Controlled substance,False
+ITEM-8842,PMTF-910,PPE,Sundaram Medical,Vials,330.0,325.14,100,2026-07-12,Ward-B2,False,2024-03-05,,False
+ITEM-8556,AGYV-583,Neurology,MedCorp Ltd.,Units,393.0,62.77,41,2025-01-07,Ward-D2,False,2024-02-16,,False
+ITEM-3798,DRHE-804,Surgical,Global MedTech,Units,897.0,143.09,22,2026-12-05,Ward-E5,True,2024-03-29,,False
+ITEM-5624,QATM-168,PPE,Apex Supplies,Packs,449.0,3690.09,176,,Ward-E4,True,2024-10-30,,False
+ITEM-6711,PJML-364,Lab Supplies,Apex Supplies,Boxes,1402.0,1980.92,41,2026-06-08,Ward-D3,True,2024-10-08,Controlled substance,False
+ITEM-3087,QMSD-624,Lab Supplies,Global MedTech,Strips,1233.0,285.57,124,2026-04-21,Ward-A3,False,2024-04-14,,False
+ITEM-9322,TAGP-249,Medicines,MedCorp Ltd.,Packs,1464.0,157.12,86,2025-08-09,Ward-B4,True,2024-04-30,,False
+ITEM-2686,IWDE-379,Lab Supplies,Apex Supplies,Vials,268.0,177.69,156,2026-09-27,Ward-D2,False,2024-09-16,,False
+ITEM-7646,JQYB-398,Cardiology,Global MedTech,Sheets,1480.0,372.51,198,,Ward-D4,True,2024-02-10,,False
+ITEM-2752,NYNT-287,PPE,Apex Supplies,Vials,1965.0,32.0,11,2026-09-27,Ward-E1,True,2024-08-06,,False
+ITEM-6339,TPEI-423,Surgical,PharmaCo India,Sheets,1927.0,100.88,126,2025-07-18,Ward-C2,True,2024-08-27,,False
+ITEM-2162,VRHR-804,Surgical,BioTech Pvt.,Sheets,1504.0,12.15,96,2026-02-09,Ward-E2,True,2024-06-08,,False
+ITEM-5949,JNJD-240,Orthopaedic,Sundaram Medical,Units,967.0,270.11,70,,Ward-C1,True,2024-03-25,Controlled substance,False
+ITEM-9728,NJMI-266,Lab Supplies,HealthPlus,Units,1729.0,391.82,200,2026-09-22,Ward-D3,True,2024-04-11,,False
+ITEM-8552,CEFE-672,Surgical,BioTech Pvt.,Packs,424.0,71.9,158,2024-12-25,Ward-C2,False,2024-05-05,,False
+ITEM-7566,PVNN-664,Neurology,Apex Supplies,Vials,1534.0,1573.38,154,2025-09-28,Ward-D4,True,2024-08-05,Keep refrigerated,False
+ITEM-7773,SUKX-219,Cardiology,Apex Supplies,Vials,988.0,23.6,192,2025-12-23,Ward-D5,False,2024-03-31,,False
+ITEM-4908,VYMI-471,PPE,BioTech Pvt.,Strips,408.0,16.5,170,2026-09-29,Ward-C3,False,2024-11-06,,False
+ITEM-4992,DLZN-450,Orthopaedic,Global MedTech,Packs,1007.0,207.82,180,2026-03-24,Ward-E1,True,2024-05-07,,False
+ITEM-9977,EHTD-231,Surgical,Apex Supplies,Strips,851.0,713.83,146,2026-12-19,Ward-E1,True,2024-06-04,Keep refrigerated,False
+ITEM-3605,WDFD-233,Lab Supplies,MedCorp Ltd.,Sheets,1011.0,1855.47,162,,Ward-B2,False,2024-05-26,,False
+ITEM-8903,ZLTC-119,Lab Supplies,Sundaram Medical,Packs,428.0,74.57,69,2024-12-20,Ward-C5,True,2024-10-22,Near expiry,False
+ITEM-7288,UTBC-912,Cardiology,Global MedTech,Boxes,37.0,748.46,99,2026-01-06,Ward-E5,False,2024-08-17,Controlled substance,True
+ITEM-2082,RPMX-144,Orthopaedic,PharmaCo India,Vials,534.0,140.08,86,2025-09-21,Ward-E4,False,2024-11-21,Handle with care,False
+ITEM-6582,BRTU-716,PPE,Global MedTech,Units,324.0,114.56,82,,Ward-D2,False,2024-04-13,,False
+ITEM-4411,FXEJ-192,Cardiology,HealthPlus,Vials,1760.0,558.63,180,2025-01-24,Ward-D1,False,2024-05-19,Handle with care,False
+ITEM-8063,DTHP-460,Cardiology,HealthPlus,Boxes,65.0,394.84,193,2024-11-27,Ward-E4,False,2024-09-03,,True
+ITEM-8132,ENSG-683,Lab Supplies,MedCorp Ltd.,Packs,691.0,13.95,156,2025-06-21,Ward-B4,False,2024-02-10,Keep refrigerated,False
+ITEM-6606,BVTN-832,Neurology,HealthPlus,Boxes,1264.0,1359.42,182,2026-01-09,Ward-A3,True,2024-07-03,Near expiry,False
+ITEM-9921,EHXN-842,Diagnostic,BioTech Pvt.,Vials,1150.0,1176.31,45,2025-07-15,Ward-E4,True,2024-07-22,,False
+ITEM-4869,CFNS-475,Medicines,BioTech Pvt.,Strips,528.0,58.07,192,2025-10-05,Ward-C1,False,2024-07-12,Handle with care,False
+ITEM-3835,SERC-954,Diagnostic,MedCorp Ltd.,Packs,1607.0,268.73,106,2026-08-05,Ward-B1,True,2024-03-26,,False
+ITEM-2276,JJFF-215,Neurology,Global MedTech,Strips,95.0,311.39,143,2024-11-30,Ward-E2,True,2024-08-29,Keep refrigerated,True
+ITEM-8972,TIMN-607,PPE,Global MedTech,Boxes,1140.0,219.43,198,2024-11-26,Ward-A5,True,2024-08-13,,False

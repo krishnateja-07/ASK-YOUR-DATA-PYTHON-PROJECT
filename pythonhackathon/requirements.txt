@@ -1,0 +1,1 @@
+# Pure Python standard library — zero external runtime dependencies for instant Vercel cold starts.
